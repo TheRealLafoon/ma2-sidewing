@@ -1,0 +1,4 @@
+[32m       [31mNo.  [32mCMD                                    Wait    Info  Disabled  [37m
+Line 1 1    [32mLabel[37m [32mGroup[37m 1 'x'  Follow        No
+Line 2 2    [32mList[37m                         0.50    note  No
+Line 3 3    ClearAll                               Go            Yes

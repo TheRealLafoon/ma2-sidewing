@@ -1,0 +1,14 @@
+Executing : [32mList[37m [32mSequence[37m
+[32m          [31mNo.   [32mName                    Track  ReleaseFirststep  CueZero  CueZeroExtract  [33mInputFilter  [32mTimecodeSlot   Info  ForcedPos.mode  [37m
+Sequ    1 1     Sequ                    On     On                Off      Off             None         Link Selected        Pan/Tilt         (3)
+Sequ    2 2     rampe x y               Off    On                Off      Off             None         Link Selected        Pan/Tilt         (1)
+Sequ    3 3     Sequ                    On     On                Off      Off             None         Link Selected        Pan/Tilt         (2)
+Sequ    4 4     bords x                 On     On                Off      Off             None         Link Selected        Pan/Tilt         (6)
+Sequ    5 5     bords_x_1_3_loader      On     On                Off      Off             None         Link Selected        Pan/Tilt         (6)
+Sequ    6 6     color and dimmer        On     On                Off      Off             None         Link Selected        Pan/Tilt         (2)
+Sequ    7 7     color                   On     On                Off      Off             None         Link Selected        Pan/Tilt         (1)
+Sequ    8 8     desordre                On     On                Off      Off             None         Link Selected        Pan/Tilt         (2)
+Sequ    9 9     Sequ                    On     On                Off      Off             None         Link Selected        Pan/Tilt         (2)
+Sequ 9997 9997  sauvegarde programmeur  On     On                Off      Off             None         Link Selected        Pan/Tilt         (1)
+Sequ 9998 9998  probe                   On     On                Off      Off             None         Link Selected        Pan/Tilt         (4)
+ [Cue]>[K

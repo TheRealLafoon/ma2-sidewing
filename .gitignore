@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+state.json
+state.tmp
+config.json
+timecode.json
+timecode.tmp
+audio/
+templates.json
+*.tmp

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SideWing · Éditeur de timecode</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/timecode.css">
+</head>
+<body class="tc">
+  <header class="bar">
+    <div class="group">
+      <span id="conn" class="dot" title="Connexion console"></span>
+      <a class="btn small" href="/" title="Step sequencer">◀ Séquenceur</a>
+      <a class="btn small" href="/seq" title="Éditeur de séquences">Séquences</a>
+    </div>
+    <div class="group">
+      <input id="tcName" class="txt" placeholder="Nom" maxlength="40">
+      <label class="lbl" for="tcSlot">TC</label>
+      <input id="tcSlot" class="num small" type="number" min="1" max="999" step="1">
+      <select id="tcPick" class="sel" title="Timecodes de la console"><option value="">Console…</option></select>
+      <button id="newTc" class="btn" title="Document vide sur le premier timecode libre de la console (créé au premier envoi)">Nouveau</button>
+      <button id="load" class="btn" title="Remplacer le document par le timecode de la console">Charger</button>
+      <button id="upload" class="btn accent" title="Écrire ce document dans le timecode de la console">Envoyer</button>
+    </div>
+    <div class="group">
+      <label class="lbl" for="bpm">BPM</label>
+      <input id="bpm" class="num small" type="number" min="20" max="300" step="0.01">
+      <label class="lbl" for="offset" title="Temps (s) de la mesure 1">1 @</label>
+      <input id="offset" class="num small" type="number" min="0" step="0.01">
+      <label class="lbl" for="snap">Grille</label>
+      <select id="snap" class="sel">
+        <option value="bar">Mesure</option>
+        <option value="beat">Temps</option>
+        <option value="8">1/8</option>
+        <option value="16" selected>1/16</option>
+        <option value="frame">Image (1/30 s)</option>
+      </select>
+      <button id="tcPlay" class="btn" disabled title="Lire / mettre en pause l'audio (Espace). Clic sur la règle : placer la tête de lecture">▶</button>
+      <span id="tcPos" class="val tcpos"></span>
+      <button id="zoomOut" class="btn small" title="Dézoomer">−</button>
+      <button id="zoomIn" class="btn small" title="Zoomer">+</button>
+    </div>
+    <div class="group">
+      <label class="lbl" for="length">Durée (s)</label>
+      <input id="length" class="num small" type="number" min="1" step="1">
+    </div>
+  </header>
+
+  <main class="tc-main">
+    <div id="roll" class="roll">
+      <div class="roll-heads">
+        <div class="ruler-pad"></div>
+        <div id="heads"></div>
+        <button id="addTrack" class="btn add-track">+ Track</button>
+        <button id="addAudio" class="btn add-track" title="Piste audio de référence (jamais envoyée à la console)">♪ Audio…</button>
+        <input id="audioFile" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aif,.aiff" hidden>
+      </div>
+      <div id="scroller" class="roll-scroll">
+        <div id="ruler" class="ruler"></div>
+        <div id="lanes" class="lanes"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="inspector" class="inspector" hidden>
+    <span id="insTitle" class="ins-title"></span>
+    <label>Temps (s) <input id="insTime" class="num small" type="number" min="0" step="0.0333"></label>
+    <label id="insCmdWrap">Action <select id="insCmd" class="sel"></select></label>
+    <label id="insLevelWrap" hidden>Niveau (%) <input id="insLevel" class="num small" type="number" min="0" max="100" step="1"></label>
+    <label id="insCueWrap">Cue <input id="insCue" class="num small" type="number" min="0" step="1"></label>
+    <button id="insDelete" class="btn">Supprimer</button>
+  </footer>
+
+  <dialog id="trackDialog">
+    <form method="dialog">
+      <h3>Ajouter une track</h3>
+      <label>Executor <select id="trackExec"></select></label>
+      <div class="row">
+        <button value="cancel" class="btn">Annuler</button>
+        <button value="ok" class="btn accent">Ajouter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/timecode.js"></script>
+  <script src="/static/timecode-audio.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+body.sq { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.sq .bar { position: static; }
+.sq input, .sq select { user-select: text; -webkit-user-select: text; }
+
+.txt, .sel {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px system-ui, sans-serif;
+}
+.txt.wide { width: 280px; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+.sq-main { flex: 1; min-height: 0; display: flex; }
+
+/* sequence list */
+.seqs { flex: 0 0 230px; border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; }
+.seq-item {
+  display: grid;
+  grid-template-columns: 3.4em 1fr auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.seq-item:hover { background: #20242b; }
+.seq-item.on { background: #2b2414; box-shadow: inset 3px 0 var(--accent); }
+.seq-item .n { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.seq-item .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.seq-item .meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.seq-item .ex { color: var(--accent); }
+
+/* cue table */
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.content-head { display: flex; gap: 16px; align-items: baseline; padding: 10px 14px; flex-wrap: wrap; }
+.content-head h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.seq-name {
+  min-width: 14em; height: 34px; padding: 0 8px;
+  border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--text); font: inherit;
+}
+.seq-name:hover { border-color: var(--line); }
+.seq-name:focus { outline: none; border-color: var(--accent); background: var(--bg); }
+.seq-name.pending { color: var(--accent); font-style: italic; }
+.hint { color: var(--muted); font-size: 12px; }
+.table-wrap { flex: 1; overflow: auto; }
+
+table.cues { border-collapse: collapse; width: 100%; font-size: 14px; }
+.cues th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+  text-align: left;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.cues td { padding: 0; border-bottom: 1px solid var(--line); border-right: 1px solid #1f2229; }
+.cues tr.sel td { background: #2b2414; }
+.cues tr.hidden { display: none; }
+.cues td.c-num {
+  padding: 0 10px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700;
+  cursor: pointer; white-space: nowrap; width: 1%;
+}
+.cues tr.sel td.c-num { color: var(--accent); }
+.cues input, .cues select {
+  width: 100%;
+  min-width: 4.2em;
+  height: 34px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.cues select { min-width: 6em; }
+.cues input:focus, .cues select:focus { outline: none; border-color: var(--accent); background: var(--bg); }
+.cues input::placeholder { color: #555b66; }
+.cues td.f-name input { min-width: 10em; }
+.cues td.f-cmd input { min-width: 16em; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.cues td.f-info input { min-width: 9em; }
+.cues td.ro { color: var(--muted); padding: 0 6px; }
+.cues td.pending input, .cues td.pending select { color: var(--accent); font-style: italic; }
+.cues td.flash { animation: flash 0.8s; }
+@keyframes flash { from { background: #3ccf6e55; } to { background: transparent; } }
+.cues td.err input { border-color: var(--bad); }
+
+/* command builder */
+.builder {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  padding: 10px 14px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.builder .grow { flex: 1; min-width: 320px; }
+.params { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.params .sel, .params .txt { max-width: 260px; }
+.params .txt { width: 110px; }
+.cmdline { flex: 1; font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+.log {
+  flex-basis: 100%;
+  margin: 0; max-height: 7.5em; overflow-y: auto;
+  color: var(--muted); font-size: 12px;
+  white-space: pre-wrap; user-select: text;
+}
+.log:empty { display: none; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%);
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--bad); color: #fff; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+  max-width: 80vw;
+}
+.toast.show { opacity: 1; }
+.toast.ok { background: var(--ok); color: #111; }
+
+.btn.danger { color: var(--bad); }
+.btn:disabled { opacity: .4; cursor: default; }
+.dlg {
+  max-width: 460px; padding: 18px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--panel); color: var(--text);
+}
+.dlg::backdrop { background: #000a; }
+.dlg h3 { margin: 0 0 14px; font-size: 16px; }
+.dlg .choice {
+  display: block; width: 100%; margin-bottom: 10px; padding: 10px 14px;
+  text-align: left; font-weight: 400;
+}
+.dlg .choice b { display: block; margin-bottom: 3px; color: var(--accent); }
+.dlg .choice span { color: var(--muted); font-size: 13px; }
+.dlg .choice:hover { border-color: var(--accent); }
+.dlg-foot { text-align: right; }
+
+.follow { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.follow input { width: 18px; height: 18px; accent-color: var(--accent); }
+#refresh.dirty { border-color: var(--accent); color: var(--accent); }
+#refresh.dirty::after { content: " ●"; }
+.seq-item .nm.dirty::after { content: " ●"; color: var(--accent); font-size: 11px; }
+
+/* macro editor */
+.tab-on { border-color: var(--accent); color: var(--accent); cursor: default; }
+.macro-lines td.f-off { width: 1%; text-align: center; padding: 0 10px; }
+.macro-lines td.f-off input { width: 18px; min-width: 0; height: 18px; accent-color: var(--accent); }
+.macro-lines td.f-cmd input { min-width: 28em; }
+.macro-lines tfoot td { border-bottom: none; color: var(--muted); }

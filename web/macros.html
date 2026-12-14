@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SideWing · Macros</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/sequences.css">
+</head>
+<body class="sq">
+  <header class="bar">
+    <div class="group">
+      <span id="conn" class="dot" title="Connexion console"></span>
+      <a class="btn small" href="/" title="Step sequencer">Séquenceur</a>
+      <a class="btn small" href="/tc" title="Éditeur de timecode">TC</a>
+      <a class="btn small" href="/seq" title="Éditeur de séquences">Séquences</a>
+      <span class="btn small tab-on">Macros</span>
+    </div>
+    <div class="group">
+      <input id="search" class="txt wide" type="search" placeholder="Rechercher (nom, commande…)" autocomplete="off">
+      <button id="refresh" class="btn" title="Relire la console">Relire</button>
+      <button id="newMacro" class="btn" title="Créer une macro au premier numéro libre">+ Macro</button>
+    </div>
+  </header>
+
+  <main class="sq-main">
+    <aside class="seqs">
+      <div id="macroList" class="seq-list"></div>
+    </aside>
+
+    <section class="content">
+      <div class="content-head">
+        <h2><span id="macroTitle">Choisis une macro</span>
+          <input id="macroName" class="seq-name" spellcheck="false" autocomplete="off" placeholder="Nom de la macro" title="Nom de la macro (Entrée pour valider)" hidden></h2>
+        <button id="goMacro" class="btn small accent" disabled title="Lancer la macro sur la console (Go Macro)">▶ Go</button>
+        <button id="delLines" class="btn small danger" disabled title="Supprimer les lignes sélectionnées (touche Suppr)">Supprimer…</button>
+        <span class="hint">Clic sur le n° : sélectionner (Maj = plage, Ctrl = ajouter). Une valeur modifiée s'applique à toutes les lignes sélectionnées. Entrée = valider et descendre, Échap = annuler. Wait : Follow, Go ou des secondes.</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cues macro-lines">
+          <thead>
+            <tr>
+              <th class="c-num">N°</th>
+              <th class="c-cmd">Commande</th>
+              <th title="Follow = enchaîne, Go = attend un Go, nombre = attente en secondes">Wait</th>
+              <th>Info</th>
+              <th title="Ligne désactivée">Off</th>
+            </tr>
+          </thead>
+          <tbody id="lineBody"></tbody>
+          <tfoot>
+            <tr id="addRow" hidden>
+              <td class="c-num">+</td>
+              <td class="f-cmd"><input id="newLine" spellcheck="false" autocomplete="off" placeholder="Nouvelle ligne : tape la commande puis Entrée"></td>
+              <td colspan="3"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="waits"><option value="Follow"><option value="Go"></datalist>
+  <div id="toast" class="toast"></div>
+  <script src="/static/macros.js"></script>
+</body>
+</html>

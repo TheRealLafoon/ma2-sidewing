@@ -1,0 +1,4 @@
+Executing : [32mList[37m [32mMacro[37m
+[32m        [31mNo.  [32mName        CLI  Timing  Info  [37m
+Macro 1 1    test macro  On   On
+ [Cue]>[K

@@ -1,0 +1,7 @@
+Executing : [32mList[37m [32mSequence[37m 9998 [32mCue[37m
+[32m        Number  MIB    Trig    TrigTime  Mode     Loop  Lcount    Ltime     [37m
+Cue   1 1              Go                Normal   None  Infinite  Infinite   (1)
+Cue 1.5 1.5            Go                Normal   None  Infinite  Infinite   (1)
+Cue   2 2              Time    4         Release  None  Infinite  Infinite   (1)
+Cue   3 3       Early  Follow            Normal   None  Infinite  Infinite   (1)
+ [Cue]>[K

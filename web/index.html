@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#111317">
+  <title>SideWing · Séquenceur</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="group">
+      <span id="conn" class="dot" title="Console"></span>
+      <button id="play" class="btn big" aria-label="Play">▶</button>
+      <button id="stop" class="btn big" aria-label="Stop">■</button>
+    </div>
+    <div class="group">
+      <label class="lbl" for="bpm">BPM</label>
+      <input id="bpm" class="num" type="number" inputmode="decimal" step="0.01" min="20" max="300">
+      <button id="nudge-down" class="btn" aria-label="Ralentir pendant l'appui">−</button>
+      <button id="nudge-up" class="btn" aria-label="Accélérer pendant l'appui">+</button>
+      <button id="tap" class="btn big">TAP</button>
+    </div>
+    <div class="group">
+      <label class="lbl" for="swing">Swing</label>
+      <input id="swing" type="range" min="50" max="75" step="1">
+      <span id="swing-val" class="val">50%</span>
+    </div>
+    <div class="group">
+      <button id="resync" class="btn big accent">RESYNC 1</button>
+      <button id="brush" class="btn big" title="Pinceau « step par défaut » : clic ou glisser sur une rangée remet la cible par défaut de la piste (Échap pour quitter)">🖌</button>
+    </div>
+    <div class="group stats">
+      <span id="stats"></span>
+      <button id="refresh" class="btn small" title="Rafraîchir la liste des executors">⟳</button>
+      <a class="btn small" href="/tc" title="Éditeur de timecode" style="display:inline-flex;align-items:center;text-decoration:none">TC ▶</a>
+      <a class="btn small" href="/seq" title="Éditeur de séquences" style="display:inline-flex;align-items:center;text-decoration:none">Séquences</a>
+      <a class="btn small" href="/macros" title="Éditeur de macros" style="display:inline-flex;align-items:center;text-decoration:none">Macros</a>
+    </div>
+  </header>
+
+  <main id="grid" class="grid"></main>
+
+  <dialog id="step-dlg">
+    <form method="dialog">
+      <h3 id="step-title">Step</h3>
+      <label>Executor
+        <select id="step-exec"></select>
+      </label>
+      <label>Action
+        <select id="step-action">
+          <option value="go">Go</option>
+          <option value="goback">Go−</option>
+          <option value="goto">Goto cue</option>
+          <option value="toggle">Toggle</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
+          <option value="top">Top</option>
+          <option value="flash">Flash (maintenu)</option>
+          <option value="temp">Temp (maintenu)</option>
+        </select>
+      </label>
+      <label id="step-cue-wrap">Cue
+        <input id="step-cue" type="number" inputmode="decimal" step="0.1" min="0">
+      </label>
+      <div class="row">
+        <button value="clear" class="btn">Effacer</button>
+        <button value="cancel" class="btn">Annuler</button>
+        <button value="apply" class="btn accent">Appliquer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="track-dlg">
+    <form method="dialog">
+      <h3>Track</h3>
+      <label>Nom
+        <input id="track-name" maxlength="24">
+      </label>
+      <label>Cible par défaut
+        <select id="track-exec"></select>
+      </label>
+      <label>Action
+        <select id="track-action">
+          <option value="go">Go</option>
+          <option value="goback">Go−</option>
+          <option value="goto">Goto cue</option>
+          <option value="toggle">Toggle</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
+          <option value="top">Top</option>
+          <option value="flash">Flash (maintenu)</option>
+          <option value="temp">Temp (maintenu)</option>
+        </select>
+      </label>
+      <label id="track-cue-wrap">Cue
+        <input id="track-cue" type="number" inputmode="decimal" step="0.1" min="0">
+      </label>
+      <div class="row">
+        <button value="cancel" class="btn">Annuler</button>
+        <button value="apply" class="btn accent">Appliquer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

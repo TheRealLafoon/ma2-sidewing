@@ -1,0 +1,161 @@
+body.tc { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.tc .bar { position: static; }
+.tc .group { flex-wrap: wrap; }
+
+.txt, .sel {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px system-ui, sans-serif;
+}
+.txt { width: 150px; }
+.num.small { width: 76px; font-size: 15px; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+.tc-main { flex: 1; min-height: 0; display: flex; }
+.roll { flex: 1; display: flex; min-width: 0; --lane: 52px; --ruler: 34px; }
+
+.roll-heads {
+  flex: 0 0 170px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+}
+.ruler-pad { height: var(--ruler); border-bottom: 1px solid var(--line); flex: none; }
+.thead {
+  height: var(--lane);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid var(--tc);
+}
+.thead .tname { flex: 1; overflow: hidden; padding-left: 8px; font-weight: 600; font-size: 13px; line-height: 1.15; }
+.thead .tname small { display: block; color: var(--muted); font-weight: 400; }
+.thead .btn { min-height: 32px; min-width: 32px; padding: 0; }
+.add-track { margin: 10px; }
+
+.roll-scroll { flex: 1; overflow: auto; position: relative; -webkit-overflow-scrolling: touch; }
+.ruler {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--ruler);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.ruler .mark { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); padding: 3px 4px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ruler .mark.bar { border-left-color: #59606d; color: var(--text); font-weight: 600; }
+.ruler .sec { position: absolute; bottom: 2px; font-size: 10px; color: #5d6470; transform: translateX(-50%); }
+
+.lanes { position: relative; }
+.lane {
+  position: relative;
+  height: var(--lane);
+  border-bottom: 1px solid var(--line);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.lane:nth-child(odd) { background-color: #15181d; }
+.gridline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid #1f232a; pointer-events: none; }
+.gridline.beat { border-left-color: #2a2f38; }
+.gridline.bar { border-left-color: #424855; }
+.playend { position: absolute; top: 0; bottom: 0; right: 0; background: #e5484d14; pointer-events: none; }
+
+.ev {
+  position: absolute;
+  top: 8px;
+  height: calc(var(--lane) - 16px);
+  min-width: 14px;
+  transform: translateX(-7px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px 0 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  white-space: nowrap;
+}
+.ev::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--tc);
+  transform: rotate(45deg) scale(.8);
+  border-radius: 2px;
+  box-shadow: 0 0 8px -1px var(--tc);
+}
+.ev span { font-size: 11px; font-weight: 700; color: var(--text); text-shadow: 0 1px 2px #000; pointer-events: none; }
+.ev.picked::before { outline: 2px solid #fff; outline-offset: 2px; }
+.ev.drag { cursor: grabbing; opacity: .85; }
+
+.thead .addf { font-size: 11px; }
+.thead.fader { height: 72px; border-left-style: dotted; padding-left: 14px; }
+.thead.fader .fsel { flex: 1; min-height: 32px; padding: 0 6px; font-size: 12px; }
+.lane.fader { height: 72px; cursor: copy; background: #101216; }
+.curve { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.curve .line { fill: none; stroke: var(--tc); stroke-width: 2; }
+.curve .area { fill: var(--tc); opacity: .12; }
+.curve .hold { stroke: var(--tc); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .5; }
+.knot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--tc);
+  border: 2px solid #111;
+  cursor: grab;
+  touch-action: none;
+}
+.knot.picked { outline: 2px solid #fff; outline-offset: 1px; }
+[hidden] { display: none !important; }
+
+.playhead { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #fff; margin-left: -1px; pointer-events: none; z-index: 3; }
+.ruler .playhead::before { content: ""; position: absolute; left: -6px; top: 0; border: 5px solid transparent; border-top: 8px solid #fff; }
+.tcpos { min-width: 9.5em; font-size: 12px; white-space: nowrap; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* reference audio track */
+.add-track + .add-track { margin-top: 0; }
+.thead.audio { height: 110px; flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; padding: 0 6px 0 8px; --tc: #f5c518; }
+.thead.audio .arow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.thead.audio .tname { padding-left: 0; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.thead.audio label { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; }
+.thead.audio .aoff { width: 58px; min-height: 30px; font-size: 13px; padding: 0 4px; }
+.thead.audio .asens { flex: 1; min-width: 0; width: auto; }
+.lane.audio { height: 110px; background: #0c0e11; cursor: default; }
+.lane.audio canvas.wave { position: sticky; left: 0; display: block; }
+.guide { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid #f5c51899; pointer-events: none; z-index: 1; }
+.num.newslot { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok) inset; }
+
+.inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.inspector[hidden] { display: none; }
+.inspector label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.ins-title { font-weight: 700; }
+.toast.info { background: #2b6cb0; }
+
+@media (max-width: 700px) {
+  .roll-heads { flex-basis: 150px; }
+  .thead { gap: 3px; }
+  .thead .btn { min-width: 28px; min-height: 28px; }
+  .thead .tname small { display: none; }
+  .txt { width: 110px; }
+}

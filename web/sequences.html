@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SideWing · Séquences</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/sequences.css">
+</head>
+<body class="sq">
+  <header class="bar">
+    <div class="group">
+      <span id="conn" class="dot" title="Connexion console"></span>
+      <a class="btn small" href="/" title="Step sequencer">Séquenceur</a>
+      <a class="btn small" href="/tc" title="Éditeur de timecode">TC</a>
+      <a class="btn small" href="/macros" title="Éditeur de macros">Macros</a>
+    </div>
+    <div class="group">
+      <input id="search" class="txt wide" type="search" placeholder="Rechercher (nom, CMD, info…)" autocomplete="off">
+      <button id="refresh" class="btn" title="Relire la console">Relire</button>
+      <label class="follow" title="Relire automatiquement quand la console signale une modification faite ailleurs (ajoute des List dans le feedback de la console)">
+        <input id="follow" type="checkbox"> Suivi auto
+      </label>
+    </div>
+    <div class="group">
+      <span id="selInfo" class="val"></span>
+    </div>
+  </header>
+
+  <main class="sq-main">
+    <aside class="seqs">
+      <div id="seqList" class="seq-list"></div>
+    </aside>
+
+    <section class="content">
+      <div class="content-head">
+        <h2><span id="seqTitle">Choisis une séquence</span>
+          <input id="seqName" class="seq-name" spellcheck="false" autocomplete="off" placeholder="Nom de la séquence" title="Nom de la séquence (Entrée pour valider)" hidden></h2>
+        <button id="oops" class="btn small" disabled title="Annuler la dernière suppression faite par l'app (Oops de sa session Telnet)">Oops</button>
+        <button id="delCues" class="btn small danger" disabled title="Supprimer les cues sélectionnées (touche Suppr)">Supprimer…</button>
+        <span class="hint">Clic sur le n° : sélectionner (Maj = plage, Ctrl = ajouter). Une valeur modifiée s'applique à toutes les cues sélectionnées. Entrée = valider et descendre, Échap = annuler.</span>
+      </div>
+      <div class="table-wrap">
+        <table id="cues" class="cues">
+          <thead>
+            <tr>
+              <th class="c-num">N°</th>
+              <th>Nom</th>
+              <th>Trig</th>
+              <th title="Temps du trig (Time) ou multiplicateur (BPM)">TrigT</th>
+              <th>Fade</th>
+              <th>Delay</th>
+              <th title="Vide = suit le Fade">OutFade</th>
+              <th title="Vide = suit le Delay">OutDelay</th>
+              <th title="Snap %">Snap</th>
+              <th>CMD Delay</th>
+              <th class="c-cmd">CMD</th>
+              <th>Info</th>
+              <th>Mode</th>
+              <th title="Move in black (lecture seule)">MIB</th>
+            </tr>
+          </thead>
+          <tbody id="cueBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="builder">
+    <div class="group">
+      <label class="lbl" for="tpl">Modèle</label>
+      <select id="tpl" class="sel"></select>
+      <div id="params" class="params"></div>
+    </div>
+    <div class="group grow">
+      <input id="cmdLine" class="txt cmdline" spellcheck="false" autocomplete="off" title="Commande générée, modifiable avant l'envoi">
+      <button id="runCmd" class="btn accent" title="Exécuter sur la console">Envoyer</button>
+      <button id="copyCmd" class="btn" title="Copier dans le presse-papiers">Copier</button>
+      <button id="toCmd" class="btn" title="Écrire la commande dans le CMD des cues sélectionnées">→ CMD</button>
+    </div>
+    <pre id="log" class="log"></pre>
+  </footer>
+
+  <dialog id="delDlg" class="dlg">
+    <form method="dialog">
+      <h3 id="delTitle"></h3>
+      <button value="normal" class="btn choice">
+        <b>Normal</b>
+        <span>Les valeurs de ces cues arrêtent de tracker : les cues suivantes reprennent ce qui venait d'avant.</span>
+      </button>
+      <button value="cueonly" class="btn choice">
+        <b>Cue only</b>
+        <span>Les cues suivantes gardent leur état : les valeurs trackées sont recopiées dans la cue suivante.</span>
+      </button>
+      <div class="dlg-foot"><button value="cancel" class="btn">Annuler</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/sequences.js"></script>
+</body>
+</html>

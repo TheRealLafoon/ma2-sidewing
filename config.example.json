@@ -1,0 +1,8 @@
+{
+  "ma2": { "host": "127.0.0.1", "port": 30000, "user": "ma2-helper", "password": "change-me" },
+  "web": { "host": "0.0.0.0", "port": 8765 },
+  "tracks": 4,
+  "executor_scan": "1.1 Thru 1.100",
+  "state_file": "state.json",
+  "timecode_file": "timecode.json"
+}
